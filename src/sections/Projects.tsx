@@ -1,38 +1,21 @@
-import { useState } from "react";
 import { projects } from "../data/projects.ts";
 import ProjectItem from "../components/ProjectItem.tsx";
 
 export default function Projects() {
-  const [expandedId, setExpandedId] = useState<string | null>("01");
-
   return (
-    <section id="projects" className="bg-off-white">
-      <div className="section-panel mx-auto w-full max-w-[1200px] px-4 py-20 sm:px-6 md:px-10 md:py-28">
-        <div className="mb-10 flex flex-col gap-6 sm:mb-14 xl:flex-row xl:items-end xl:justify-between">
-          <div className="max-w-2xl" data-reveal>
-            <h2 className="font-display text-[clamp(2.4rem,7vw,4.5rem)] font-black leading-[1.02] tracking-[-0.05em] text-near-black">
-              Built with purpose.
-              <br />
-              <span className="text-forest">Made to matter.</span>
-            </h2>
-          </div>
-          <div className="max-w-sm md:pb-1" data-reveal>
-            <p className="font-body text-base leading-relaxed text-grey-600 sm:text-lg">
-              A selection of applied machine-learning projects, from medical
-              imaging to tools that support everyday decisions.
-            </p>
-          </div>
+    <section id="projects" className="projects-section archive-section">
+      <div className="page-width section-inner">
+        <div className="section-heading" data-reveal>
+          <div><h2>Things I’ve<br /><em>been building.</em></h2></div>
+          <p className="section-summary">Practical projects exploring computer vision, predictive modeling, and applied AI.</p>
         </div>
-
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {projects.map((project) => (
+        <div className="projects-grid">
+          {projects.map((project, index) => (
             <ProjectItem
               key={project.id}
               project={project}
-              isExpanded={expandedId === project.id}
-              onToggle={() =>
-                setExpandedId(expandedId === project.id ? null : project.id)
-              }
+              total={projects.length}
+              index={index}
             />
           ))}
         </div>

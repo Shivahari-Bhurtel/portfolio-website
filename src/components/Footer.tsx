@@ -1,38 +1,9 @@
-const FOOTER_LINKS = [
+const links = [
   { label: "GitHub", href: "https://github.com/Shivahari-Bhurtel" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/shivahari-bhurtel-886118359/" },
   { label: "Email", href: "mailto:bhurtelshivahari@gmail.com" },
 ];
 
 export default function Footer() {
-  return (
-    <footer className="border-t border-grey-700 bg-near-black">
-      <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-4 px-6 py-8 sm:flex-row sm:items-center md:px-10">
-        <a
-          href="#dashboard"
-          className="font-display text-sm font-bold text-white not-italic transition-colors hover:text-grey-300"
-        >
-          Shivahari.
-        </a>
-
-        <div className="flex flex-wrap items-center gap-5">
-          {FOOTER_LINKS.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noreferrer"
-              className="font-body text-sm font-semibold tracking-[0.01em] text-grey-300 transition-colors hover:text-white"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-
-        <span className="font-mono text-[10px] tracking-[0.12em] text-grey-500 uppercase">
-          Shivahari
-        </span>
-      </div>
-    </footer>
-  );
+  return <footer className="site-footer"><div className="page-width footer-inner"><a className="wordmark" href="#home">shivahari<span>®</span></a><nav aria-label="Social links">{links.map((link) => <a key={link.label} href={link.href} target={link.href.startsWith("mailto:") ? undefined : "_blank"} rel="noreferrer">{link.label}</a>)}</nav></div></footer>;
 }

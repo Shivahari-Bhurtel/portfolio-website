@@ -40,8 +40,8 @@ A modern, minimalist portfolio website built with React, TypeScript, and Vite. S
 
 ```bash
 # Clone the repository
-git clone https://github.com/Shivahari-Bhurtel/website.git
-cd website
+git clone https://github.com/Shivahari-Bhurtel/portfolio-website.git
+cd portfolio-website
 
 # Install dependencies
 npm install

@@ -1,58 +1,131 @@
-import { skills } from "../data/skills.ts";
+import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import SkillLogo from "../components/SkillLogo.tsx";
 
+const technologies = [
+  { name: "Python", description: "A core tool for machine learning, data work, and rapid experimentation." },
+  { name: "TensorFlow", description: "A framework for training and deploying machine learning models." },
+  { name: "Keras", description: "A clear, high-level interface for building neural networks." },
+  { name: "Scikit-learn", description: "Practical tools for classical machine learning and model evaluation." },
+  { name: "Pandas", description: "A flexible toolkit for exploring and preparing structured data." },
+  { name: "NumPy", description: "The foundation for numerical computing and array-based workflows." },
+  { name: "React", description: "A component-based way to build interactive interfaces." },
+  { name: "TypeScript", description: "JavaScript with types for more dependable software." },
+  { name: "JavaScript", description: "The language behind interactive web experiences." },
+  { name: "Git", description: "Version control for tracking and shaping software changes." },
+  { name: "GitHub", description: "A home for collaborating on and sharing code." },
+  { name: "Linux", description: "A practical environment for development and computing." },
+  { name: "VS Code", description: "A lightweight editor for everyday software development." },
+  { name: "Claude Code", description: "An AI coding assistant in the development workflow." },
+  { name: "Jupyter Notebook", description: "An interactive space for code, notes, and experiments." },
+  { name: "Kaggle", description: "A platform for datasets, notebooks, and machine learning practice." },
+] as const;
+
 export default function Skills() {
+  const [active, setActive] = useState(0);
+  const [hovered, setHovered] = useState(false);
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const touchStart = useRef<number | null>(null);
+  const activeRef = useRef(0);
+  const autoplayPaused = useRef(false);
+  const lastChange = useRef(0);
+  const move = (direction: number) => {
+    const next = (activeRef.current + direction + technologies.length) % technologies.length;
+    activeRef.current = next;
+    lastChange.current = Date.now();
+    setActive(next);
+    setHovered(false);
+  };
+
+  useEffect(() => {
+    const carousel = carouselRef.current;
+    if (!carousel || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    lastChange.current = Date.now();
+    let inView = false;
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting && entry.intersectionRatio >= 0.35;
+      if (inView) lastChange.current = Date.now();
+    }, { threshold: [0, 0.35] });
+    observer.observe(carousel);
+
+    const timer = window.setInterval(() => {
+      if (!inView || autoplayPaused.current || document.visibilityState !== "visible") return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (Date.now() - lastChange.current < 4000) return;
+      move(1);
+    }, 250);
+
+    return () => {
+      observer.disconnect();
+      window.clearInterval(timer);
+    };
+  }, []);
+
+  useEffect(() => {
+    const carousel = carouselRef.current;
+    if (!carousel) return;
+
+    let wheelGestureActive = false;
+    let idleTimer = 0;
+    const onWheel = (event: WheelEvent) => {
+      const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+      if (Math.abs(delta) < 12) return;
+      const direction = delta > 0 ? 1 : -1;
+      if (!wheelGestureActive) {
+        wheelGestureActive = true;
+        move(direction);
+      }
+      window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(() => { wheelGestureActive = false; }, 200);
+    };
+
+    carousel.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      carousel.removeEventListener("wheel", onWheel);
+      window.clearTimeout(idleTimer);
+    };
+  }, []);
+
+  const onTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    if (touchStart.current === null) return;
+    const distance = touchStart.current - event.changedTouches[0].clientX;
+    if (Math.abs(distance) > 42) move(distance > 0 ? 1 : -1);
+    touchStart.current = null;
+  };
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "ArrowRight") { event.preventDefault(); move(1); }
+    if (event.key === "ArrowLeft") { event.preventDefault(); move(-1); }
+  };
+
   return (
-    <section id="skills" className="min-h-screen">
-      <div className="section-panel mx-auto w-full max-w-[1200px] px-4 py-20 sm:px-6 md:px-10 md:py-32">
-        <div className="flex flex-col gap-10 md:gap-12">
-          <div className="flex flex-col gap-4" data-reveal>
-            <h2 className="font-display text-[clamp(2.5rem,8vw,3.75rem)] leading-[1.05] font-black text-near-black">
-              Skills I keep building.
-            </h2>
-            <p className="max-w-2xl text-base leading-relaxed text-grey-500">
-              A practical stack built around AI, product thinking, and hands-on experimentation.
-            </p>
+    <section id="skills" className="skills-section section-shell">
+      <div className="page-width skills-layout section-inner">
+        <header className="skills-heading" data-reveal>
+          <h2>AI engineering.</h2>
+          <p className="skills-intro">Tools and ideas I’m exploring through projects, experiments, and steady practice.</p>
+        </header>
+        <div className="logo-showcase" data-reveal>
+          <div ref={carouselRef} className="logo-carousel" onMouseEnter={() => { autoplayPaused.current = true; }} onMouseLeave={() => { autoplayPaused.current = false; }} onFocusCapture={() => { autoplayPaused.current = true; }} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) autoplayPaused.current = false; }} onTouchStart={(event) => { autoplayPaused.current = true; touchStart.current = event.touches[0].clientX; }} onTouchEnd={(event) => { onTouchEnd(event); autoplayPaused.current = false; }} onTouchCancel={() => { touchStart.current = null; autoplayPaused.current = false; }} onKeyDown={onKeyDown} tabIndex={0} aria-label="Technology logos. Scroll over this area, swipe, or use left and right arrow keys to switch logos.">
+            {technologies.map((technology, index) => {
+              const offset = (index - active + technologies.length) % technologies.length;
+              const position = offset === 0 ? "center" : offset === 1 ? "right" : offset === technologies.length - 1 ? "left" : "away";
+              const isActive = index === active;
+              return (
+                <button key={technology.name} type="button" className={`logo-orbit-item logo-orbit-item--${position}${isActive ? " is-active" : ""}`} tabIndex={position === "away" ? -1 : 0} onClick={() => { activeRef.current = index; lastChange.current = Date.now(); setActive(index); setHovered(true); }} onMouseEnter={() => isActive && setHovered(true)} onMouseLeave={() => setHovered(false)} onFocus={() => isActive && setHovered(true)} onBlur={() => setHovered(false)} aria-label={`Select ${technology.name}`} aria-current={isActive ? "true" : undefined}>
+                  <SkillLogo name={technology.name} />
+                </button>
+              );
+            })}
           </div>
-
-          <div className="grid items-start gap-6 sm:grid-cols-2 xl:grid-cols-3">
-            {Object.entries(skills).map(([category, items], categoryIndex) => (
-              <div
-                key={category}
-                data-reveal
-                className={`skill-card skill-card--${categoryIndex} rounded-[1.5rem] border p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.02)]`}
-                style={{ animationDelay: `${categoryIndex * 90}ms` }}
-              >
-                <div className="mb-4 flex items-center justify-between gap-3">
-                  <h3 className="font-mono text-sm font-bold tracking-[0.1em] text-grey-700 uppercase sm:text-base">
-                    {category}
-                  </h3>
-                  <span className="skill-category-index" aria-hidden="true">
-                    {String(categoryIndex + 1).padStart(2, "0")}
-                  </span>
-                </div>
-
-                {items.length > 0 ? (
-                  <div className="grid grid-cols-2 gap-2">
-                    {items.map((skill) => (
-                      <div
-                        key={skill}
-                        className="skill-item flex min-h-[4.5rem] min-w-0 items-center gap-2 rounded-xl border p-2.5"
-                      >
-                        <SkillLogo name={skill} />
-                        <span className="line-clamp-2 text-xs font-bold leading-snug text-grey-700 sm:text-sm">
-                          {skill}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-sm text-grey-400 italic">
-                    Add skills in src/data/skills.ts
-                  </p>
-                )}
-              </div>
-            ))}
+          <div className={`logo-caption${hovered ? " is-visible" : ""}`} aria-live="polite">
+            <h3>{technologies[active].name}</h3>
+            <p>{technologies[active].description}</p>
+          </div>
+          <div className="skills-controls logo-controls">
+            <span className="skills-current"><b>{String(active + 1).padStart(2, "0")}</b><span> / {String(technologies.length).padStart(2, "0")}</span></span>
+            <div><button type="button" aria-label="Previous technology" onClick={() => move(-1)}><ArrowLeft size={17}/></button><button type="button" aria-label="Next technology" onClick={() => move(1)}><ArrowRight size={17}/></button></div>
           </div>
         </div>
       </div>

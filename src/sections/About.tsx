@@ -1,22 +1,16 @@
+import { ArrowUpRight } from "lucide-react";
+
 export default function About() {
   return (
-    <section id="about" className="bg-near-black min-h-screen">
-      <div className="section-panel mx-auto w-full max-w-[1200px] px-4 pt-6 pb-20 sm:px-6 md:px-10 md:pt-12 md:pb-36">
-        <div className="max-w-4xl" data-reveal>
-          <h2 className="font-display text-[clamp(2.4rem,8vw,4.5rem)] font-black leading-[0.98] tracking-[-0.05em] text-white">
-            About
-          </h2>
-          <div className="mt-10 max-w-3xl space-y-6 md:mt-14">
-            <p className="text-xl leading-relaxed text-grey-200 md:text-3xl md:leading-[1.45]">
-              I’m Shivahari, an AI engineer who enjoys turning difficult ideas into
-              simple, useful experiences.
-            </p>
-            <p className="text-base leading-relaxed text-grey-400 md:text-xl md:leading-[1.8]">
-              I work across software, AI, and product design, with a focus on building
-              tools that feel clear, capable, and genuinely helpful. I care about the
-              details that make technology easier to understand and better to use.
-            </p>
-          </div>
+    <section id="about" className="about-section">
+      <div className="page-width about-layout section-inner">
+        <div className="about-copy about-portrait" data-reveal>
+          <img src="/images/profile/about-portrait.png" alt="Portrait of Shivahari Bhurtel" loading="lazy" decoding="async" />
+        </div>
+        <div className="about-bio" data-reveal>
+          <p>I'm an aspiring AI Engineer focused on building intelligent systems and exploring how artificial intelligence can solve real-world problems. My interests span machine learning, deep learning, computer vision, natural language processing, and large language models, with a growing focus on AI engineering and the systems that bring models into practical use.</p>
+          <p>I enjoy turning ideas into working applications—from experimenting with models and developing AI-powered tools to building systems around data, APIs, and intelligent workflows. I believe in learning by building, understanding the fundamentals, and pushing beyond what's already familiar. I'm continuously exploring, creating, and working toward building AI that is both meaningful and useful.</p>
+          <a className="text-link" href="#contact">Get in touch <ArrowUpRight size={15} /></a>
         </div>
       </div>
     </section>
