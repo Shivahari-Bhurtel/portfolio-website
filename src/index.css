@@ -958,7 +958,7 @@ img, video { display: block; max-width: 100%; }
 .contact-portrait-caption { display: flex; justify-content: center; gap: 9px; align-items: center; margin-top: 15px; color: #b6b7bb; font-family: var(--font-mono); font-size: 9px; letter-spacing: .08em; text-align: center; text-transform: uppercase; }
 .contact-portrait-caption span { color: var(--contact-accent); }
 .contact-content { width: 100%; max-width: 760px; min-width: 0; }
-.contact-copy > p { max-width: 740px; margin: 0 0 24px; color: #e1e2e4; font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 500; letter-spacing: 0; line-height: 1.5; }
+.contact-copy > p:not(.eyebrow) { width: 100%; max-width: 640px; margin: 0 0 24px; color: #e1e2e4; font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 500; letter-spacing: 0; line-height: 1.5; }
 .contact-form { width: min(100%, 640px); gap: 10px; margin-top: 28px; border: 0; padding-top: 0; box-shadow: none; }
 .contact-form label { margin-top: 15px; color: #e1e2e4; font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 500; letter-spacing: 0; text-transform: none; }
 .contact-form label:first-child { margin-top: 2px; }
