@@ -9,6 +9,8 @@ export interface Certificate {
   year: string;
   /** Public URL where anyone can verify this certificate */
   link: string;
+  /** Label for credentials that link to the certificate file rather than a verification page */
+  linkLabel?: string;
   /** Optional image filename inside public/images/certificates/ */
   image?: string;
 }

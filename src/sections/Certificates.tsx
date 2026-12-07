@@ -44,7 +44,6 @@ export default function Certificates() {
       <div className="page-width section-inner">
         <div className="section-heading certificate-heading" data-reveal>
           <div><h2>Proof of<br /><em>practice.</em></h2></div>
-          <p className="section-summary">Courses and credentials collected along the way. The learning continues beyond the certificate.</p>
         </div>
         <div className="certificates-grid" ref={gridRef}>
             {certificates.map((certificate) => (

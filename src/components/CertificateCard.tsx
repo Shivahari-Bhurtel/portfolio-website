@@ -18,7 +18,7 @@ export default function CertificateCard({ certificate }: CertificateCardProps) {
       {certificate.image ? <iframe aria-hidden="true" tabIndex={-1} src={`${certificate.image}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`} title={`${certificate.name} certificate thumbnail`} loading="lazy" /> : <span>Certificate preview</span>}
       <span className="certificate-open">OPEN <ArrowUpRight size={14} /></span>
     </div>
-    <div className="certificate-meta"><span className="eyebrow">{certificate.year} · {certificate.organization}</span><h3>{certificate.name}</h3><a href={certificate.link} target="_blank" rel="noreferrer">Verify credential <ArrowUpRight size={14} /></a></div>
+    <div className="certificate-meta"><span className="eyebrow">{certificate.year} · {certificate.organization}</span><h3>{certificate.name}</h3><a href={certificate.link} target="_blank" rel="noreferrer">{certificate.linkLabel ?? "Verify credential"} <ArrowUpRight size={14} /></a></div>
     {isOpen && <div className="certificate-lightbox" role="dialog" aria-modal="true" aria-label={`${certificate.name} certificate preview`} onMouseDown={(event) => { if (event.target === event.currentTarget) setIsOpen(false); }}><div className="certificate-dialog"><button type="button" className="certificate-dialog-close" autoFocus onClick={() => setIsOpen(false)} aria-label="Close certificate preview">Close <span aria-hidden="true">×</span></button>{certificate.image && <iframe src={certificate.image} title={`${certificate.name} certificate`} />}</div></div>}
   </article>;
 }
