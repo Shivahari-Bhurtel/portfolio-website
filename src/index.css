@@ -987,8 +987,6 @@ img, video { display: block; max-width: 100%; }
   .contact-portrait-wrap { width: min(100%, 480px); margin-inline: auto; transform: none; }
   .contact-section .section-inner { padding-block: 48px; }
   .contact-content { width: 100%; max-width: none; }
-  .contact-copy > p { font-size: 16px; }
-  .contact-form label { font-size: 16px; }
   .contact-form input, .contact-form textarea { min-height: 64px; padding: 16px; font-size: 17px; }
   .contact-form textarea { min-height: 175px; }
 }
