@@ -144,7 +144,7 @@ export default function Skills() {
     <section id="skills" className="skills-section section-shell" aria-label="Technology stack">
       <div className="page-width skills-page section-inner">
         <header className="skills-page-heading" data-reveal>
-          <h2>Tools and technologies I’m familiar with.</h2>
+          <h2>My toolkit.</h2>
         </header>
         <div className="logo-showcase" data-reveal>
           <div ref={carouselRef} className="logo-carousel" onMouseEnter={() => { autoplayPaused.current = true; }} onMouseLeave={() => { autoplayPaused.current = false; }} onFocusCapture={() => { autoplayPaused.current = true; }} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) autoplayPaused.current = false; }} onTouchStart={(event) => { autoplayPaused.current = true; touchStart.current = event.touches[0].clientX; }} onTouchEnd={(event) => { onTouchEnd(event); autoplayPaused.current = false; }} onTouchCancel={() => { touchStart.current = null; autoplayPaused.current = false; }} onKeyDown={onKeyDown} tabIndex={0} aria-label="Technology logos. Scroll over this area, swipe, or use left and right arrow keys to switch logos.">
