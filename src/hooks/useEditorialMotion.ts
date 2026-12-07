@@ -72,9 +72,9 @@ export function useEditorialMotion() {
 
           gsap.fromTo(progress, { scaleX: 0 }, {
             scaleX: 1,
-            delay: Math.min(index * 0.025, 0.3),
-            duration: 0.72,
-            ease: "power2.out",
+            delay: Math.min(index * 0.04, 0.4),
+            duration: 0.88,
+            ease: "power3.out",
             clearProps: "transform",
             scrollTrigger: { trigger: item, start: "top 94%", once: true },
           });
