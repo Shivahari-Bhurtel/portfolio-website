@@ -605,8 +605,7 @@ img, video { display: block; max-width: 100%; }
 .skills-stack-status--exploring { background: #ececef; color: #41434c; }
 .skills-stack-status--learning { box-shadow: inset 0 0 0 1px #c9cad0; color: #686a74; }
 .skills-stack-meter { height: 3px; overflow: hidden; border-radius: 999px; background: #e4e5e8; }
-.skills-stack-meter > span { display: block; height: 100%; border-radius: inherit; background: #18191f; transform: scaleX(1); transform-origin: left; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
-.skills-stack-list li:not(.is-visible) .skills-stack-meter > span { transform: scaleX(0); }
+.skills-stack-meter > span { display: block; height: 100%; border-radius: inherit; background: #18191f; transform-origin: left; }
 .logo-showcase { align-self: center; }
 @media (max-width: 900px) {
   .skills-stack-list { align-content: start; }

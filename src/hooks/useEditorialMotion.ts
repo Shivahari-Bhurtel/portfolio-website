@@ -79,6 +79,20 @@ export function useEditorialMotion() {
           );
         });
 
+        gsap.utils.toArray<HTMLElement>(".skills-stack-list li").forEach((item, index) => {
+          const progress = item.querySelector<HTMLElement>(".skills-stack-meter > span");
+          if (!progress) return;
+
+          gsap.fromTo(progress, { scaleX: 0 }, {
+            scaleX: 1,
+            delay: Math.min(index * 0.025, 0.3),
+            duration: 0.72,
+            ease: "power2.out",
+            clearProps: "transform",
+            scrollTrigger: { trigger: item, start: "top 94%", once: true },
+          });
+        });
+
         gsap.utils.toArray<HTMLElement>(".timeline-project").forEach((project) => {
           const copySide = project.querySelector<HTMLElement>(".project-copy-side");
           const media = project.querySelector<HTMLElement>(".project-media");
