@@ -41,17 +41,19 @@ export function useEditorialMotion() {
               scrub: 0.3,
             },
           });
-          gsap.fromTo(section, { autoAlpha: 1 }, {
-            autoAlpha: 0.65,
-            ease: "none",
-            immediateRender: false,
-            scrollTrigger: {
-              trigger: section,
-              start: "bottom 65%",
-              end: "bottom 12%",
-              scrub: 0.3,
-            },
-          });
+          if (section.id !== "about") {
+            gsap.fromTo(section, { autoAlpha: 1 }, {
+              autoAlpha: 0.65,
+              ease: "none",
+              immediateRender: false,
+              scrollTrigger: {
+                trigger: section,
+                start: "bottom 65%",
+                end: "bottom 12%",
+                scrub: 0.3,
+              },
+            });
+          }
         });
 
         gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
