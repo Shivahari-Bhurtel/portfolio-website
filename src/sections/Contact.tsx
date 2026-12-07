@@ -29,7 +29,7 @@ export default function Contact() {
     <div className="contact-portrait-wrap" data-reveal>
       <picture className="contact-portrait">
         <source srcSet="/images/profile/contact-portrait.webp" type="image/webp" />
-        <img src="/images/profile/contact-portrait.png" alt="Portrait of Shivahari Bhurtel" loading="lazy" decoding="async" width="856" height="752" />
+        <img src="/images/profile/contact-portrait.png" alt="Portrait of Shivahari Bhurtel" loading="eager" fetchPriority="low" decoding="async" width="856" height="752" />
       </picture>
       <span className="contact-portrait-caption">Shivahari Bhurtel <span>·</span> AI Engineer</span>
     </div>
