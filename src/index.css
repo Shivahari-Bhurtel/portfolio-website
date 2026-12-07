@@ -597,16 +597,24 @@ img, video { display: block; max-width: 100%; }
 
 /* A compact, scannable stack list complements the existing logo carousel. */
 .skills-stack-list { display: grid; align-content: center; min-width: 0; margin: 0; padding: 0; list-style: none; }
-.skills-stack-list li { display: grid; min-height: 35px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; box-shadow: inset 0 -1px rgb(10 10 23 / 12%); }
+.skills-stack-list li { display: grid; gap: 3px; padding-block: 5px; box-shadow: inset 0 -1px rgb(10 10 23 / 12%); }
+.skills-stack-row { display: grid; min-height: 20px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }
 .skills-stack-name { overflow: hidden; color: #171820; font-size: clamp(12px, .95vw, 14px); font-weight: 500; letter-spacing: -.01em; text-overflow: ellipsis; white-space: nowrap; }
-.skills-stack-status { border-radius: 999px; padding: 4px 8px; font-size: 8px; font-weight: 600; letter-spacing: .07em; line-height: 1.2; text-transform: uppercase; white-space: nowrap; }
+.skills-stack-status { border-radius: 999px; padding: 3px 8px; font-size: 8px; font-weight: 600; letter-spacing: .07em; line-height: 1.2; text-transform: uppercase; white-space: nowrap; }
 .skills-stack-status--applied { background: #14151b; color: #fff; }
 .skills-stack-status--exploring { background: #ececef; color: #41434c; }
 .skills-stack-status--learning { box-shadow: inset 0 0 0 1px #c9cad0; color: #686a74; }
+.skills-stack-meter { height: 3px; overflow: hidden; border-radius: 999px; background: #e4e5e8; }
+.skills-stack-meter > span { display: block; height: 100%; border-radius: inherit; background: #18191f; transform: scaleX(1); transform-origin: left; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.skills-stack-list li:not(.is-visible) .skills-stack-meter > span { transform: scaleX(0); }
+.logo-showcase { align-self: center; }
 @media (max-width: 900px) {
   .skills-stack-list { align-content: start; }
-  .skills-stack-list li { min-height: 38px; }
   .skills-stack-name { font-size: 14px; }
+  .logo-showcase { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skills-stack-meter > span { transition: none; }
 }
 
 /* Projects: an alternating timeline with a restrained scroll-progress cue. */

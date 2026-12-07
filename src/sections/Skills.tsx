@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import SkillLogo from "../components/SkillLogo.tsx";
 
+const statusProgress = { Applied: 76, Exploring: 50, Learning: 30 } as const;
+
 const technologies = [
   { name: "Python", status: "Applied", description: "A core tool for machine learning, data work, and rapid experimentation." },
   { name: "TensorFlow", status: "Applied", description: "A framework for training and deploying machine learning models." },
@@ -105,8 +107,13 @@ export default function Skills() {
         <ul className="skills-stack-list" aria-label="Technology stack and current status">
           {technologies.map((technology) => (
             <li key={technology.name} data-reveal>
-              <span className="skills-stack-name">{technology.name}</span>
-              <span className={`skills-stack-status skills-stack-status--${technology.status.toLowerCase()}`}>{technology.status}</span>
+              <div className="skills-stack-row">
+                <span className="skills-stack-name">{technology.name}</span>
+                <span className={`skills-stack-status skills-stack-status--${technology.status.toLowerCase()}`}>{technology.status}</span>
+              </div>
+              <div className="skills-stack-meter" aria-hidden="true">
+                <span style={{ width: `${statusProgress[technology.status]}%` }} />
+              </div>
             </li>
           ))}
         </ul>
