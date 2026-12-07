@@ -906,12 +906,12 @@ img, video { display: block; max-width: 100%; }
   .timeline-project .project-view { opacity: 1; transform: none; }
 }
 
-/* Let the technology coverflow respond promptly to each wheel gesture. */
+/* Keep the technology coverflow quick while giving each logo change a fluid settle. */
 .logo-orbit-item {
-  transition: transform .09s cubic-bezier(.2,.7,.2,1), opacity .08s ease, color .08s ease;
+  transition: transform .38s cubic-bezier(.22,.75,.24,1), opacity .32s ease, color .28s ease;
 }
-.logo-orbit-item .skill-logo-image { transition: filter .09s ease, transform .09s ease; }
-.logo-caption { transition: opacity .08s ease, transform .08s ease; }
+.logo-orbit-item .skill-logo-image { transition: filter .32s ease, transform .38s cubic-bezier(.22,.75,.24,1); }
+.logo-caption { transition: opacity .28s ease, transform .32s cubic-bezier(.22,.75,.24,1); }
 @media (prefers-reduced-motion: reduce) {
   .logo-orbit-item, .logo-caption { transition: none; }
 }
