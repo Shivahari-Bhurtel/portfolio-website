@@ -135,7 +135,6 @@ export default function Skills() {
             <p>{technologies[active].description}</p>
           </div>
           <div className="skills-controls logo-controls">
-            <span className="skills-current"><b>{String(active + 1).padStart(2, "0")}</b><span> / {String(technologies.length).padStart(2, "0")}</span></span>
             <div><button type="button" aria-label="Previous technology" onClick={() => move(-1)}><ArrowLeft size={17}/></button><button type="button" aria-label="Next technology" onClick={() => move(1)}><ArrowRight size={17}/></button></div>
           </div>
         </div>
