@@ -150,7 +150,7 @@ img, video { display: block; max-width: 100%; }
 .about-copy h2 { margin: 0 0 32px; font-size: clamp(43px, 6vw, 72px); }
 .about-portrait { width: min(100%, 520px); aspect-ratio: 1; overflow: hidden; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #e7e8e8 0%, #c4c7c7 100%); box-shadow: 0 0 0 8px #fff, 0 22px 52px rgb(10 10 23 / 14%); }
 .about-portrait picture { display: block; width: 100%; height: 100%; }
-.about-portrait img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; transform: none; }
+.about-portrait img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; transform: translateY(2.5%); }
 .about-copy > p { max-width: 510px; margin: 0 0 18px; color: #656a66; font-size: 14px; line-height: 1.9; }
 .about-copy .text-link { margin-top: 10px; }
 .about-bio { max-width: 760px; padding-top: 4px; }
