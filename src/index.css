@@ -908,10 +908,10 @@ img, video { display: block; max-width: 100%; }
 
 /* Let the technology coverflow respond promptly to each wheel gesture. */
 .logo-orbit-item {
-  transition: transform .14s cubic-bezier(.2,.7,.2,1), opacity .12s ease, color .12s ease;
+  transition: transform .09s cubic-bezier(.2,.7,.2,1), opacity .08s ease, color .08s ease;
 }
-.logo-orbit-item .skill-logo-image { transition: filter .14s ease, transform .14s ease; }
-.logo-caption { transition: opacity .12s ease, transform .12s ease; }
+.logo-orbit-item .skill-logo-image { transition: filter .09s ease, transform .09s ease; }
+.logo-caption { transition: opacity .08s ease, transform .08s ease; }
 @media (prefers-reduced-motion: reduce) {
   .logo-orbit-item, .logo-caption { transition: none; }
 }
