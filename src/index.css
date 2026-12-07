@@ -928,13 +928,14 @@ img, video { display: block; max-width: 100%; }
 }
 
 /* Tools section: editorial heading, existing logo coverflow, then scannable categories. */
-.skills-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
-.skills-page-heading { max-width: 680px; margin-bottom: 18px; }
-.skills-page-heading h2 { margin: 13px 0 12px; color: #11121a; font-size: clamp(42px, 6vw, 76px); font-weight: 450; letter-spacing: -.075em; line-height: .98; }
+.skills-page.section-inner { padding-block: clamp(70px, 8vw, 118px); }
+.skills-page { display: grid; grid-template-columns: minmax(300px, .82fr) minmax(0, 1.18fr); align-items: center; column-gap: clamp(32px, 7vw, 100px); row-gap: 0; }
+.skills-page-heading { grid-column: 1; grid-row: 1; max-width: 620px; margin-bottom: 0; }
+.skills-page-heading h2 { margin: 13px 0 12px; color: #11121a; font-size: clamp(40px, 5vw, 70px); font-weight: 450; letter-spacing: -.075em; line-height: .98; }
 .skills-page-heading > p { max-width: 570px; margin: 0; color: #62646d; font-size: clamp(14px, 1.2vw, 17px); line-height: 1.75; }
-.skills-page .logo-showcase { width: 100%; max-width: 1120px; margin-inline: auto; }
-.skills-page .logo-carousel { height: clamp(340px, 34vw, 430px); }
-.skills-category-grid { display: grid; grid-template-columns: 1.15fr repeat(3, minmax(0, 1fr)); align-items: start; gap: clamp(18px, 2.6vw, 44px); margin-top: 38px; padding-top: 26px; box-shadow: inset 0 1px #e5e6e8; }
+.skills-page .logo-showcase { grid-column: 2; grid-row: 1; width: 100%; max-width: 980px; margin-inline: auto; }
+.skills-page .logo-carousel { height: clamp(300px, 29vw, 380px); }
+.skills-category-grid { display: grid; grid-column: 1 / -1; grid-template-columns: 1.15fr repeat(3, minmax(0, 1fr)); align-items: start; gap: clamp(18px, 2.6vw, 44px); margin-top: 24px; padding-top: 22px; box-shadow: inset 0 1px #e5e6e8; }
 .skills-category h3 { min-height: 32px; margin: 0 0 15px; color: #737580; font: 500 10px/1.5 var(--font-mono); letter-spacing: .12em; }
 .skills-category .skills-stack-list { align-content: start; }
 .skills-category .skills-stack-list li { padding-block: 7px; }
@@ -945,10 +946,16 @@ img, video { display: block; max-width: 100%; }
   .skills-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 30px; }
 }
 @media (max-width: 900px) {
+  .skills-page { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .skills-page-heading, .skills-page .logo-showcase { grid-column: 1; grid-row: auto; }
+  .skills-page-heading { max-width: 700px; margin-bottom: 4px; }
+  .skills-page-heading h2 { font-size: clamp(48px, 8vw, 70px); }
+  .skills-category-grid { margin-top: 18px; }
   .skills-page .logo-carousel { height: 370px; }
 }
 @media (max-width: 640px) {
-  .skills-page-heading { margin-bottom: 8px; }
+  .skills-page.section-inner { padding-block: 62px; }
+  .skills-page-heading { margin-bottom: 0; }
   .skills-page-heading h2 { font-size: clamp(42px, 11vw, 60px); }
   .skills-page-heading > p { max-width: 42ch; font-size: 14px; }
   .skills-page .logo-carousel { height: 330px; }
