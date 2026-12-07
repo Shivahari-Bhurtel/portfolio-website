@@ -653,14 +653,18 @@ img, video { display: block; max-width: 100%; }
   list-style: none;
 }
 .timeline-project {
-  --project-enter-x: -38px;
+  --project-copy-enter-x: -38px;
+  --project-media-enter-x: 38px;
   display: grid;
   min-width: 0;
   grid-template-columns: minmax(0, 1fr) clamp(48px, 7vw, 92px) minmax(0, 1fr);
   align-items: center;
   column-gap: clamp(14px, 2vw, 30px);
 }
-.timeline-project:nth-child(even) { --project-enter-x: 38px; }
+.timeline-project--image-left {
+  --project-copy-enter-x: 38px;
+  --project-media-enter-x: -38px;
+}
 .timeline-project .project-copy-side {
   grid-column: 1;
   grid-row: 1;
@@ -668,14 +672,14 @@ img, video { display: block; max-width: 100%; }
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translate3d(var(--project-enter-x), 10px, 0);
+  transform: translate3d(var(--project-copy-enter-x), 10px, 0);
   transition: transform .56s cubic-bezier(.22,1,.36,1), opacity .36s ease, visibility 0s linear .36s;
 }
 .timeline-project .project-media {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translate3d(var(--project-enter-x), 10px, 0);
+  transform: translate3d(var(--project-media-enter-x), 10px, 0);
   transition: transform .56s cubic-bezier(.22,1,.36,1), opacity .36s ease, visibility 0s linear .36s, box-shadow .35s ease;
 }
 .timeline-project.is-current .project-copy-side,
@@ -885,8 +889,11 @@ img, video { display: block; max-width: 100%; }
   .timeline-project--image-left .project-media { grid-area: media; aspect-ratio: 1.55; }
   .timeline-project .project-copy-side,
   .timeline-project--image-left .project-copy-side { grid-area: info; }
-  .timeline-project { --project-enter-x: -24px; }
-  .timeline-project:nth-child(even) { --project-enter-x: 24px; }
+  .timeline-project,
+  .timeline-project--image-left {
+    --project-copy-enter-x: 24px;
+    --project-media-enter-x: 24px;
+  }
   .timeline-project .project-info { padding: 17px; }
   .timeline-project .project-title { margin-top: 12px; font-size: clamp(21px, 6vw, 28px); }
   .timeline-project .project-description { margin-top: 8px; font-size: 12px; }
