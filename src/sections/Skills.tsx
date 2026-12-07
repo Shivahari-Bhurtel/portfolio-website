@@ -25,8 +25,12 @@ const technologies = [
 
 const skillCategories = [
   {
-    title: "AI & MACHINE LEARNING",
-    items: ["Python", "TensorFlow", "Keras", "Scikit-learn", "Pandas", "NumPy", "Machine Learning", "Deep Learning", "Computer Vision", "Natural Language Processing", "Large Language Models", "Generative AI", "Retrieval-Augmented Generation (RAG)", "CNNs", "Transfer Learning"],
+    title: "PYTHON & MACHINE LEARNING TOOLS",
+    items: ["Python", "TensorFlow", "Keras", "Scikit-learn", "Pandas", "NumPy"],
+  },
+  {
+    title: "AI CONCEPTS",
+    items: ["Machine Learning", "Deep Learning", "Computer Vision", "Natural Language Processing", "Large Language Models", "Generative AI", "Retrieval-Augmented Generation (RAG)", "CNNs", "Transfer Learning"],
   },
   {
     title: "DEVELOPER TOOLS & WORKFLOW",
