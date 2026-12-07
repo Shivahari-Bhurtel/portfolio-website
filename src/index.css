@@ -517,7 +517,7 @@ img, video { display: block; max-width: 100%; }
 .logo-caption.is-visible { opacity: 1; transform: translateY(0); }
 .logo-caption h3 { margin: 0 0 5px; color: #f1f1ef; font-size: 14px; font-weight: 450; letter-spacing: -.02em; }
 .logo-caption p { max-width: 380px; margin: 0 auto; color: #9b9da2; font-size: 11px; line-height: 1.6; }
-.logo-controls { justify-content: flex-end; margin-top: 4px; }
+.logo-controls { justify-content: center; margin-top: 4px; }
 /* Give the technologies more visual presence while keeping the same coverflow. */
 .logo-orbit-item { width: 188px; height: 188px; }
 .logo-orbit-item .skill-logo-frame { width: 148px; height: 148px; }
@@ -908,9 +908,10 @@ img, video { display: block; max-width: 100%; }
 
 /* Let the technology coverflow respond promptly to each wheel gesture. */
 .logo-orbit-item {
-  transition: transform .28s cubic-bezier(.2,.7,.2,1), opacity .2s ease, color .18s ease;
+  transition: transform .18s cubic-bezier(.2,.7,.2,1), opacity .15s ease, color .14s ease;
 }
-.logo-caption { transition: opacity .17s ease, transform .17s ease; }
+.logo-orbit-item .skill-logo-image { transition: filter .18s ease, transform .18s ease; }
+.logo-caption { transition: opacity .13s ease, transform .13s ease; }
 @media (prefers-reduced-motion: reduce) {
   .logo-orbit-item, .logo-caption { transition: none; }
 }
