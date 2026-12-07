@@ -23,6 +23,41 @@ const technologies = [
   { name: "Kaggle", status: "Exploring", description: "A platform for datasets, notebooks, and machine learning practice." },
 ] as const;
 
+const skillCategories = [
+  {
+    title: "AI & MACHINE LEARNING",
+    items: ["Python", "TensorFlow", "Keras", "Scikit-learn", "Pandas", "NumPy", "Machine Learning", "Deep Learning", "Computer Vision", "Natural Language Processing", "Large Language Models", "Generative AI", "Retrieval-Augmented Generation (RAG)", "CNNs", "Transfer Learning"],
+  },
+  {
+    title: "DEVELOPER TOOLS & WORKFLOW",
+    items: ["Linux", "Git", "GitHub", "VS Code", "Claude Code", "Jupyter Notebook", "Kaggle"],
+  },
+  {
+    title: "WEB DEVELOPMENT",
+    items: ["React", "TypeScript", "JavaScript", "HTML", "CSS", "FastAPI"],
+  },
+] as const;
+
+const technologyByName = new Map<string, (typeof technologies)[number]>(technologies.map((technology) => [technology.name, technology]));
+const additionalStatuses: Record<string, keyof typeof statusProgress> = {
+  "Machine Learning": "Exploring",
+  "Deep Learning": "Exploring",
+  "Computer Vision": "Exploring",
+  "Natural Language Processing": "Exploring",
+  "Large Language Models": "Exploring",
+  "Generative AI": "Exploring",
+  "Retrieval-Augmented Generation (RAG)": "Exploring",
+  CNNs: "Exploring",
+  "Transfer Learning": "Exploring",
+  HTML: "Exploring",
+  CSS: "Exploring",
+  FastAPI: "Applied",
+};
+
+function getTechnologyStatus(name: string): keyof typeof statusProgress {
+  return technologyByName.get(name)?.status ?? additionalStatuses[name] ?? "Exploring";
+}
+
 export default function Skills() {
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState(false);
@@ -103,20 +138,12 @@ export default function Skills() {
 
   return (
     <section id="skills" className="skills-section section-shell" aria-label="Technology stack">
-      <div className="page-width skills-layout section-inner">
-        <ul className="skills-stack-list" aria-label="Technology stack and current status">
-          {technologies.map((technology) => (
-            <li key={technology.name} data-reveal>
-              <div className="skills-stack-row">
-                <span className="skills-stack-name">{technology.name}</span>
-                <span className={`skills-stack-status skills-stack-status--${technology.status.toLowerCase()}`}>{technology.status}</span>
-              </div>
-              <div className="skills-stack-meter" aria-hidden="true">
-                <span style={{ width: `${statusProgress[technology.status]}%` }} />
-              </div>
-            </li>
-          ))}
-        </ul>
+      <div className="page-width skills-page section-inner">
+        <header className="skills-page-heading" data-reveal>
+          <span className="eyebrow">TOOLS &amp; TECHNOLOGIES</span>
+          <h2>What I work with.</h2>
+          <p>Technologies I use to build, experiment, and develop. The bars reflect my current familiarity, not a formal proficiency score.</p>
+        </header>
         <div className="logo-showcase" data-reveal>
           <div ref={carouselRef} className="logo-carousel" onMouseEnter={() => { autoplayPaused.current = true; }} onMouseLeave={() => { autoplayPaused.current = false; }} onFocusCapture={() => { autoplayPaused.current = true; }} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) autoplayPaused.current = false; }} onTouchStart={(event) => { autoplayPaused.current = true; touchStart.current = event.touches[0].clientX; }} onTouchEnd={(event) => { onTouchEnd(event); autoplayPaused.current = false; }} onTouchCancel={() => { touchStart.current = null; autoplayPaused.current = false; }} onKeyDown={onKeyDown} tabIndex={0} aria-label="Technology logos. Scroll over this area, swipe, or use left and right arrow keys to switch logos.">
             {technologies.map((technology, index) => {
@@ -137,6 +164,29 @@ export default function Skills() {
           <div className="skills-controls logo-controls">
             <div><button type="button" aria-label="Previous technology" onClick={() => move(-1)}><ArrowLeft size={17}/></button><button type="button" aria-label="Next technology" onClick={() => move(1)}><ArrowRight size={17}/></button></div>
           </div>
+        </div>
+        <div className="skills-category-grid" aria-label="Technology categories">
+          {skillCategories.map((category) => (
+            <section className="skills-category" key={category.title} aria-label={category.title}>
+              <h3>{category.title}</h3>
+              <ul className="skills-stack-list">
+                {category.items.map((name) => {
+                  const status = getTechnologyStatus(name);
+                  return (
+                    <li key={name} data-reveal>
+                      <div className="skills-stack-row">
+                        <span className="skills-stack-name">{name}</span>
+                        <span className={`skills-stack-status skills-stack-status--${status.toLowerCase()}`}>{status}</span>
+                      </div>
+                      <div className="skills-stack-meter" aria-hidden="true">
+                        <span style={{ width: `${statusProgress[status]}%` }} />
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))}
         </div>
       </div>
     </section>
