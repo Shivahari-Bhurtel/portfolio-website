@@ -961,9 +961,10 @@ img, video { display: block; max-width: 100%; }
 .contact-form { width: min(100%, 460px); gap: 8px; margin-top: 23px; border: 0; padding-top: 0; box-shadow: none; }
 .contact-form label { margin-top: 12px; color: #e1e2e4; font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none; }
 .contact-form label:first-child { margin-top: 2px; }
-.contact-form input, .contact-form textarea { min-height: 56px; border: 0; border-radius: 5px; background: rgb(255 255 255 / 5%); padding: 14px 16px; color: #f5f5f3; font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 16px; letter-spacing: -.01em; line-height: 1.5; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 17%); transition: background .2s ease, box-shadow .2s ease; }
+.contact-form input, .contact-form textarea { min-height: 56px; border: 0; border-radius: 5px; outline: none; background: rgb(255 255 255 / 3%); padding: 14px 16px; color: #f5f5f3; font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 16px; letter-spacing: -.01em; line-height: 1.5; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 17%); transition: background .2s ease, box-shadow .2s ease; }
 .contact-form textarea { min-height: 150px; }
-.contact-form input:focus, .contact-form textarea:focus { background: rgb(255 255 255 / 7%); box-shadow: inset 0 0 0 1px var(--contact-accent), 0 0 0 3px rgb(255 255 255 / 12%); }
+.contact-form input:focus, .contact-form textarea:focus { background: rgb(255 255 255 / 3%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 38%); }
+.contact-form input:focus-visible, .contact-form textarea:focus-visible { outline: 2px solid #777980; outline-offset: 2px; }
 .contact-form input::placeholder, .contact-form textarea::placeholder { color: #92949b; }
 .contact-form button { gap: 10px; margin-top: 14px; border: 0; border-radius: 3px; background: var(--contact-accent); padding: 14px 18px; color: #11120c; font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; transition: background .2s ease, transform .2s ease; }
 .contact-form button:hover { background: #d7d8d8; color: #11120c; }
