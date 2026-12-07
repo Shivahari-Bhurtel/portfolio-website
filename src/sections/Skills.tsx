@@ -54,7 +54,7 @@ export default function Skills() {
     const timer = window.setInterval(() => {
       if (!inView || autoplayPaused.current || document.visibilityState !== "visible") return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      if (Date.now() - lastChange.current < 4000) return;
+      if (Date.now() - lastChange.current < 2400) return;
       move(1);
     }, 250);
 
