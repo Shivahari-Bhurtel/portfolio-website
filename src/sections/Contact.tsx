@@ -16,11 +16,22 @@ export default function Contact() {
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
   }
   return <section id="contact" className="contact-section"><div className="page-width contact-layout section-inner">
-    <div className="contact-copy" data-reveal><h2>Have a<br /><em>question?</em></h2><p>I’m always glad to meet thoughtful people building useful things. Drop a note and tell me what’s on your mind.</p><a href={`mailto:${CONTACT_EMAIL}`} className="text-link">{CONTACT_EMAIL} <ArrowUpRight size={15} /></a></div>
-    <form className="contact-form" onSubmit={handleSubmit} data-reveal>
-      <label htmlFor="contact-email">Your email</label><input id="contact-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
-      <label htmlFor="contact-message">A little about it</label><textarea id="contact-message" name="message" rows={4} placeholder="What would you like to talk about?" required />
-      <button type="submit">Prepare email <ArrowUpRight size={15} /></button><p className="form-notice" aria-live="polite">{notice}</p>
-    </form>
+    <div className="contact-content">
+      <div className="contact-copy" data-reveal>
+        <p>I’m always glad to connect with thoughtful people who are building useful things and using technology to make a meaningful difference.</p>
+      </div>
+      <form className="contact-form" onSubmit={handleSubmit} data-reveal>
+        <label htmlFor="contact-email">Your email</label><input id="contact-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
+        <label htmlFor="contact-message">A little about it</label><textarea id="contact-message" name="message" rows={3} placeholder="What would you like to talk about?" required />
+        <button type="submit">Prepare email <ArrowUpRight size={15} /></button><p className="form-notice" aria-live="polite">{notice}</p>
+      </form>
+    </div>
+    <div className="contact-portrait-wrap" data-reveal>
+      <picture className="contact-portrait">
+        <source srcSet="/images/profile/contact-portrait.webp" type="image/webp" />
+        <img src="/images/profile/contact-portrait.png" alt="Portrait of Shivahari Bhurtel" loading="lazy" decoding="async" width="856" height="752" />
+      </picture>
+      <span className="contact-portrait-caption">Shivahari Bhurtel <span>·</span> AI Engineer</span>
+    </div>
   </div></section>;
 }

@@ -11,10 +11,14 @@ export interface Project {
   github: string;
   /** Optional related repository URL */
   relatedRepository?: { label: string; url: string };
+  /** Technologies and methods shown in the project overview */
+  technologies?: string[];
   /** Live demo URL, or null if there isn't one */
   demo: string | null;
   /** Image filename inside public/images/projects/ */
   image: string;
+  /** Optional WebP thumbnail filename inside public/images/projects/ */
+  optimizedImage?: string;
   /** Alt text describing the image for accessibility */
   imageAlt: string;
 }

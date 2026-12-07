@@ -10,7 +10,9 @@ export const projects: Project[] = [
     github: "https://github.com/Shivahari-Bhurtel/TB-Chest-Xray-Screening-",
     demo: null,
     image: "tb-chest-xray.png",
+    optimizedImage: "tb-chest-xray.webp",
     imageAlt: "TB Chest X-ray Screening project",
+    technologies: ["Computer vision", "Transfer learning"],
   },
   {
     id: "02",
@@ -22,7 +24,9 @@ export const projects: Project[] = [
       "https://github.com/Shivahari-Bhurtel/Dog-Skin-Disease-Classification-",
     demo: null,
     image: "dog-skin-disease.png",
+    optimizedImage: "dog-skin-disease.webp",
     imageAlt: "Dog Skin Disease Classification project",
+    technologies: ["CNNs", "Transfer learning"],
   },
   {
     id: "03",
@@ -34,7 +38,9 @@ export const projects: Project[] = [
       "https://github.com/Shivahari-Bhurtel/student_final_grade_prediction_ml.ipynb",
     demo: null,
     image: "student-grade-prediction.png",
+    optimizedImage: "student-grade-prediction.webp",
     imageAlt: "Student Final Grade Prediction project",
+    technologies: ["Predictive modeling", "Model comparison"],
   },
   {
     id: "04",
@@ -49,6 +55,8 @@ export const projects: Project[] = [
     },
     demo: null,
     image: "shram-ai-chat.png",
+    optimizedImage: "shram-ai-chat.webp",
     imageAlt: "Shram AI Chat assistant interface for Shram Bazaar",
+    technologies: ["Gemini", "FastAPI"],
   },
 ];

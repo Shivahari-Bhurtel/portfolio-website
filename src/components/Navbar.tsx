@@ -55,7 +55,7 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className={`site-header${isOverHero ? " on-hero" : ""}`}>
+      <header className={`site-header${isOverHero ? " on-hero" : ""}${activeSection === "home" || activeSection === "contact" ? " on-dark" : ""}`}>
       <div className="nav-inner page-width">
         <a className="wordmark" href={`${homePrefix}#home`} onClick={closeMenu} aria-label="Shivahari Bhurtel home">Shivahari Bhurtel</a>
         <button className="menu-toggle" type="button" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label={isMenuOpen ? "Close menu" : "Open menu"} aria-expanded={isMenuOpen}>

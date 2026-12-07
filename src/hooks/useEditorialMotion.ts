@@ -79,21 +79,59 @@ export function useEditorialMotion() {
           );
         });
 
-        gsap.utils.toArray<HTMLElement>(".projects-section .project-item").forEach((item) => {
-          const image = item.querySelector<HTMLElement>(".project-media img");
-          if (!image) return;
+        gsap.utils.toArray<HTMLElement>(".timeline-project").forEach((project) => {
+          const copySide = project.querySelector<HTMLElement>(".project-copy-side");
+          const media = project.querySelector<HTMLElement>(".project-media");
+          const mediaInner = media?.querySelector<HTMLElement>(".project-media-inner");
+          const image = media?.querySelector<HTMLElement>("img");
+          const imageOnLeft = project.classList.contains("timeline-project--image-left");
+          const copyDirection = imageOnLeft ? 1 : -1;
+          const imageClip = imageOnLeft ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)";
+          const revealTrigger = { trigger: project, start: "top 68%", once: true };
 
-          gsap.fromTo(image, { scale: 1.07, yPercent: -1.5 }, {
-            scale: 1,
-            yPercent: 1.5,
-            ease: "none",
-            scrollTrigger: {
-              trigger: item,
-              start: "top 88%",
-              end: "top 44%",
-              scrub: 0.65,
-            },
-          });
+          if (copySide) {
+            gsap.fromTo(copySide, { x: copyDirection * 28, y: 12 }, {
+              x: 0,
+              y: 0,
+              duration: 0.64,
+              ease: "power3.out",
+              clearProps: "transform",
+              scrollTrigger: revealTrigger,
+            });
+          }
+
+          if (media) {
+            gsap.fromTo(media, { clipPath: imageClip }, {
+              clipPath: "inset(0 0 0 0)",
+              duration: 0.68,
+              ease: "power2.out",
+              clearProps: "clipPath",
+              scrollTrigger: revealTrigger,
+            });
+          }
+
+          if (image) {
+            gsap.fromTo(image, { scale: 1.045 }, {
+              scale: 1,
+              duration: 0.68,
+              ease: "power2.out",
+              clearProps: "transform",
+              scrollTrigger: revealTrigger,
+            });
+          }
+
+          if (mediaInner) {
+            gsap.fromTo(mediaInner, { yPercent: -1.4 }, {
+              yPercent: 1.4,
+              ease: "none",
+              scrollTrigger: {
+                trigger: project,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.55,
+              },
+            });
+          }
         });
 
         gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((element) => {
