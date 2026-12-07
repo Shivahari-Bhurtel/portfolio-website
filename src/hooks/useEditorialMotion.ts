@@ -81,45 +81,8 @@ export function useEditorialMotion() {
         });
 
         gsap.utils.toArray<HTMLElement>(".timeline-project").forEach((project) => {
-          const copySide = project.querySelector<HTMLElement>(".project-copy-side");
           const media = project.querySelector<HTMLElement>(".project-media");
           const mediaInner = media?.querySelector<HTMLElement>(".project-media-inner");
-          const image = media?.querySelector<HTMLElement>("img");
-          const imageOnLeft = project.classList.contains("timeline-project--image-left");
-          const copyDirection = imageOnLeft ? 1 : -1;
-          const imageClip = imageOnLeft ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)";
-          const revealTrigger = { trigger: project, start: "top 68%", once: true };
-
-          if (copySide) {
-            gsap.fromTo(copySide, { x: copyDirection * 28, y: 12 }, {
-              x: 0,
-              y: 0,
-              duration: 0.64,
-              ease: "power3.out",
-              clearProps: "transform",
-              scrollTrigger: revealTrigger,
-            });
-          }
-
-          if (media) {
-            gsap.fromTo(media, { clipPath: imageClip }, {
-              clipPath: "inset(0 0 0 0)",
-              duration: 0.68,
-              ease: "power2.out",
-              clearProps: "clipPath",
-              scrollTrigger: revealTrigger,
-            });
-          }
-
-          if (image) {
-            gsap.fromTo(image, { scale: 1.045 }, {
-              scale: 1,
-              duration: 0.68,
-              ease: "power2.out",
-              clearProps: "transform",
-              scrollTrigger: revealTrigger,
-            });
-          }
 
           if (mediaInner) {
             gsap.fromTo(mediaInner, { yPercent: -1.4 }, {
