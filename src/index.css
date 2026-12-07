@@ -961,11 +961,11 @@ img, video { display: block; max-width: 100%; }
 :root { --contact-accent: #f5f5f3; }
 .contact-layout { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: clamp(48px, 9vw, 136px); }
 .contact-section .section-inner { padding-top: clamp(52px, 6vw, 80px); padding-bottom: clamp(38px, 4vw, 54px); }
-.contact-portrait-wrap { position: relative; align-self: center; min-width: 0; transform: translate(-15%, -34px); }
-.contact-portrait-wrap::before { position: absolute; z-index: 0; inset: 8% -5% 8%; background: radial-gradient(ellipse at 52% 42%, rgb(255 255 255 / 13%), rgb(255 255 255 / 4%) 42%, transparent 72%); content: ""; pointer-events: none; }
-.contact-portrait-wrap::after { position: absolute; z-index: 0; top: 7%; right: 3%; bottom: 12%; width: 78%; border: 1px solid rgb(255 255 255 / 12%); border-radius: 50% 50% 0 0 / 28% 28% 0 0; background: linear-gradient(155deg, rgb(255 255 255 / 4%), transparent 62%); content: ""; pointer-events: none; }
+.contact-portrait-wrap { position: sticky; top: 104px; align-self: center; min-width: 0; transform: translateX(-15%); }
+.contact-portrait-wrap::before { position: absolute; z-index: 0; inset: 8% -5% 8%; background: radial-gradient(ellipse at 52% 42%, rgb(255 255 255 / 5%), rgb(255 255 255 / 1%) 42%, transparent 72%); content: ""; pointer-events: none; }
+.contact-portrait-wrap::after { position: absolute; z-index: 0; top: 7%; right: 3%; bottom: 12%; width: 78%; border: 1px solid rgb(255 255 255 / 6%); border-radius: 50% 50% 0 0 / 28% 28% 0 0; background: linear-gradient(155deg, rgb(255 255 255 / 1.5%), transparent 62%); content: ""; pointer-events: none; }
 .contact-portrait { display: block; width: 115%; height: auto; overflow: visible; background: transparent; }
-.contact-portrait img { position: relative; z-index: 1; display: block; width: 100%; height: auto; object-fit: contain; object-position: center bottom; background: transparent; filter: grayscale(1) contrast(1.04); opacity: 1; -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 91%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 91%, transparent 100%); }
+.contact-portrait img { position: relative; z-index: 1; display: block; width: 100%; height: auto; object-fit: contain; object-position: center bottom; background: transparent; filter: grayscale(1) brightness(.38) contrast(1.1); opacity: 1; -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 91%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 91%, transparent 100%); }
 .contact-portrait-caption { display: flex; justify-content: center; gap: 9px; align-items: center; margin-top: 15px; color: #b6b7bb; font-family: var(--font-mono); font-size: 9px; letter-spacing: .08em; text-align: center; text-transform: uppercase; }
 .contact-portrait-caption span { color: var(--contact-accent); }
 .contact-content { width: 100%; max-width: 760px; min-width: 0; }
@@ -990,12 +990,12 @@ img, video { display: block; max-width: 100%; }
   .contact-layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(28px, 5vw, 52px); }
   .contact-content { max-width: none; }
   .contact-portrait { width: 100%; }
-  .contact-portrait-wrap { transform: translateY(-18px); }
+  .contact-portrait-wrap { position: relative; top: auto; transform: none; }
 }
 @media (max-width: 640px) {
   .contact-layout { grid-template-columns: 1fr; gap: 36px; }
   .contact-portrait { width: 100%; }
-  .contact-portrait-wrap { width: min(100%, 480px); margin-inline: auto; transform: none; }
+  .contact-portrait-wrap { position: relative; top: auto; width: min(100%, 480px); margin-inline: auto; transform: none; }
   .contact-section .section-inner { padding-block: 48px; }
   .contact-content { width: 100%; max-width: none; }
   .contact-form input, .contact-form textarea { min-height: 64px; padding: 16px; font-size: 17px; }

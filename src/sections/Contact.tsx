@@ -26,7 +26,7 @@ export default function Contact() {
         <button type="submit">Prepare email <ArrowUpRight size={15} /></button><p className="form-notice" aria-live="polite">{notice}</p>
       </form>
     </div>
-    <div className="contact-portrait-wrap" data-reveal>
+    <div className="contact-portrait-wrap">
       <picture className="contact-portrait">
         <source srcSet="/images/profile/contact-portrait.webp" type="image/webp" />
         <img src="/images/profile/contact-portrait.png" alt="Portrait of Shivahari Bhurtel" loading="eager" fetchPriority="low" decoding="async" width="856" height="752" />

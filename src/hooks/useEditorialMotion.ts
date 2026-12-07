@@ -29,7 +29,7 @@ export function useEditorialMotion() {
         });
 
         gsap.utils.toArray<HTMLElement>(
-          "#about, #writing, #contact",
+          "#about, #writing",
         ).forEach((section) => {
           gsap.fromTo(section, { autoAlpha: 0.65 }, {
             autoAlpha: 1,
