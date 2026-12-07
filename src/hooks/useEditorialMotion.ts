@@ -54,21 +54,6 @@ export function useEditorialMotion() {
           });
         });
 
-        const focusSection = document.querySelector<HTMLElement>("#skills");
-        const projectsSection = document.querySelector<HTMLElement>("#projects");
-        if (focusSection && projectsSection) {
-          const transition = gsap.timeline({
-            scrollTrigger: {
-              trigger: projectsSection,
-              start: "top bottom",
-              end: "top 55%",
-              scrub: 0.35,
-            },
-          });
-          transition.fromTo(focusSection, { autoAlpha: 1 }, { autoAlpha: 0.55, duration: 1, ease: "none" }, 0)
-            .fromTo(projectsSection, { autoAlpha: 0.55 }, { autoAlpha: 1, duration: 1, ease: "none" }, 0);
-        }
-
         gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
           const focusSectionReveal = element.closest("#skills") !== null;
           const revealDelay = Number(element.dataset.revealDelay) || 0;
