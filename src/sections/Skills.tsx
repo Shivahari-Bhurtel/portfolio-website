@@ -3,22 +3,22 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import SkillLogo from "../components/SkillLogo.tsx";
 
 const technologies = [
-  { name: "Python", description: "A core tool for machine learning, data work, and rapid experimentation." },
-  { name: "TensorFlow", description: "A framework for training and deploying machine learning models." },
-  { name: "Keras", description: "A clear, high-level interface for building neural networks." },
-  { name: "Scikit-learn", description: "Practical tools for classical machine learning and model evaluation." },
-  { name: "Pandas", description: "A flexible toolkit for exploring and preparing structured data." },
-  { name: "NumPy", description: "The foundation for numerical computing and array-based workflows." },
-  { name: "React", description: "A component-based way to build interactive interfaces." },
-  { name: "TypeScript", description: "JavaScript with types for more dependable software." },
-  { name: "JavaScript", description: "The language behind interactive web experiences." },
-  { name: "Git", description: "Version control for tracking and shaping software changes." },
-  { name: "GitHub", description: "A home for collaborating on and sharing code." },
-  { name: "Linux", description: "A practical environment for development and computing." },
-  { name: "VS Code", description: "A lightweight editor for everyday software development." },
-  { name: "Claude Code", description: "An AI coding assistant in the development workflow." },
-  { name: "Jupyter Notebook", description: "An interactive space for code, notes, and experiments." },
-  { name: "Kaggle", description: "A platform for datasets, notebooks, and machine learning practice." },
+  { name: "Python", status: "Applied", description: "A core tool for machine learning, data work, and rapid experimentation." },
+  { name: "TensorFlow", status: "Applied", description: "A framework for training and deploying machine learning models." },
+  { name: "Keras", status: "Applied", description: "A clear, high-level interface for building neural networks." },
+  { name: "Scikit-learn", status: "Applied", description: "Practical tools for classical machine learning and model evaluation." },
+  { name: "Pandas", status: "Applied", description: "A flexible toolkit for exploring and preparing structured data." },
+  { name: "NumPy", status: "Applied", description: "The foundation for numerical computing and array-based workflows." },
+  { name: "React", status: "Applied", description: "A component-based way to build interactive interfaces." },
+  { name: "TypeScript", status: "Applied", description: "JavaScript with types for more dependable software." },
+  { name: "JavaScript", status: "Applied", description: "The language behind interactive web experiences." },
+  { name: "Git", status: "Applied", description: "Version control for tracking and shaping software changes." },
+  { name: "GitHub", status: "Applied", description: "A home for collaborating on and sharing code." },
+  { name: "Linux", status: "Exploring", description: "A practical environment for development and computing." },
+  { name: "VS Code", status: "Applied", description: "A lightweight editor for everyday software development." },
+  { name: "Claude Code", status: "Learning", description: "An AI coding assistant in the development workflow." },
+  { name: "Jupyter Notebook", status: "Exploring", description: "An interactive space for code, notes, and experiments." },
+  { name: "Kaggle", status: "Exploring", description: "A platform for datasets, notebooks, and machine learning practice." },
 ] as const;
 
 export default function Skills() {
@@ -100,12 +100,16 @@ export default function Skills() {
   };
 
   return (
-    <section id="skills" className="skills-section section-shell">
+    <section id="skills" className="skills-section section-shell" aria-label="Technology stack">
       <div className="page-width skills-layout section-inner">
-        <header className="skills-heading" data-reveal>
-          <h2>AI engineering.</h2>
-          <p className="skills-intro">Tools and ideas I’m exploring through projects, experiments, and steady practice.</p>
-        </header>
+        <ul className="skills-stack-list" aria-label="Technology stack and current status">
+          {technologies.map((technology) => (
+            <li key={technology.name} data-reveal>
+              <span className="skills-stack-name">{technology.name}</span>
+              <span className={`skills-stack-status skills-stack-status--${technology.status.toLowerCase()}`}>{technology.status}</span>
+            </li>
+          ))}
+        </ul>
         <div className="logo-showcase" data-reveal>
           <div ref={carouselRef} className="logo-carousel" onMouseEnter={() => { autoplayPaused.current = true; }} onMouseLeave={() => { autoplayPaused.current = false; }} onFocusCapture={() => { autoplayPaused.current = true; }} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) autoplayPaused.current = false; }} onTouchStart={(event) => { autoplayPaused.current = true; touchStart.current = event.touches[0].clientX; }} onTouchEnd={(event) => { onTouchEnd(event); autoplayPaused.current = false; }} onTouchCancel={() => { touchStart.current = null; autoplayPaused.current = false; }} onKeyDown={onKeyDown} tabIndex={0} aria-label="Technology logos. Scroll over this area, swipe, or use left and right arrow keys to switch logos.">
             {technologies.map((technology, index) => {

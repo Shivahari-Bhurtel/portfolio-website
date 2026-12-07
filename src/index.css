@@ -595,6 +595,20 @@ img, video { display: block; max-width: 100%; }
   .logo-orbit-item--left .skill-logo-image, .logo-orbit-item--right .skill-logo-image { width: 78px; height: 78px; }
 }
 
+/* A compact, scannable stack list complements the existing logo carousel. */
+.skills-stack-list { display: grid; align-content: center; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.skills-stack-list li { display: grid; min-height: 35px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; box-shadow: inset 0 -1px rgb(10 10 23 / 12%); }
+.skills-stack-name { overflow: hidden; color: #171820; font-size: clamp(12px, .95vw, 14px); font-weight: 500; letter-spacing: -.01em; text-overflow: ellipsis; white-space: nowrap; }
+.skills-stack-status { border-radius: 999px; padding: 4px 8px; font-size: 8px; font-weight: 600; letter-spacing: .07em; line-height: 1.2; text-transform: uppercase; white-space: nowrap; }
+.skills-stack-status--applied { background: #14151b; color: #fff; }
+.skills-stack-status--exploring { background: #ececef; color: #41434c; }
+.skills-stack-status--learning { box-shadow: inset 0 0 0 1px #c9cad0; color: #686a74; }
+@media (max-width: 900px) {
+  .skills-stack-list { align-content: start; }
+  .skills-stack-list li { min-height: 38px; }
+  .skills-stack-name { font-size: 14px; }
+}
+
 /* Projects: an alternating timeline with a restrained scroll-progress cue. */
 .projects-timeline { position: relative; }
 .projects-timeline-track {
