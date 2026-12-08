@@ -15,7 +15,7 @@ export const projects: Project[] = [
     technologies: ["MobileNetV2", "CNN baseline", "Transfer learning"],
     evaluation: {
       presentation: "paper",
-      resultLabel: "Reported test results · one random split",
+      resultLabel: "Test results · one random split",
       cardNote: "2 of the 70 TB test cases were missed.",
       dataset: "4,200 chest X-rays · Normal and Tuberculosis classes · 5:1 class imbalance",
       testSet: "420 images: 350 Normal and 70 Tuberculosis · one random 80/10/10 split",

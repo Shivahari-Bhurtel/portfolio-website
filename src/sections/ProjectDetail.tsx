@@ -3,7 +3,6 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { siGithub } from "simple-icons";
 import Navbar from "../components/Navbar.tsx";
-import Footer from "../components/Footer.tsx";
 import { projects } from "../data/projects.ts";
 
 export default function ProjectDetail() {
@@ -85,7 +84,7 @@ export default function ProjectDetail() {
         <section className={`project-evaluation${paperLayout ? " project-evaluation--paper" : ""}`} aria-labelledby="project-evaluation-title">
           <div className="project-evaluation-heading">
             <p className={`eyebrow project-results-kicker${paperLayout ? " project-results-kicker--paper" : ""}`}>{project.evaluation.resultLabel}</p>
-            <h2 id="project-evaluation-title">Evaluation.</h2>
+            <h2 id="project-evaluation-title">Evaluation</h2>
             {paperLayout ? (
               <div className="project-evaluation-meta">
                 <p><strong>Dataset</strong><span>{project.evaluation.dataset}</span></p>
@@ -149,6 +148,5 @@ export default function ProjectDetail() {
       {!visualsAtTop && !project.hideCaseStudyPreview && projectPreview}
       {!visualsAtTop && project.caseStudyFiguresAfterImage && caseStudyFiguresSection}
     </main>
-    <Footer />
   </div>;
 }
