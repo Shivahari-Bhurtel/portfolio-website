@@ -91,7 +91,6 @@ export default function Projects() {
               <ProjectItem
                 key={project.id}
                 project={project}
-                total={projects.length}
                 index={index}
                 isActive={activeProjectId === project.id}
                 isComplete={completedProjectIds.has(project.id)}
