@@ -80,7 +80,6 @@ export default function Projects() {
       <div className="page-width section-inner">
         <div className="section-heading" data-reveal>
           <div><h2>Projects</h2></div>
-          <p className="section-summary">Practical projects exploring computer vision, predictive modeling, and applied AI.</p>
         </div>
         <div className="projects-timeline" ref={timelineRef}>
           <span className="projects-timeline-track" aria-hidden="true">
