@@ -110,7 +110,10 @@ export default function Skills() {
     let wheelGestureActive = false;
     let idleTimer = 0;
     const onWheel = (event: WheelEvent) => {
-      const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+      // Let normal vertical page scrolling pass through; use only deliberate
+      // horizontal wheel gestures to change the carousel item.
+      if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+      const delta = event.deltaX;
       if (Math.abs(delta) < 12) return;
       const direction = delta > 0 ? 1 : -1;
       if (!wheelGestureActive) {
@@ -121,7 +124,7 @@ export default function Skills() {
       idleTimer = window.setTimeout(() => { wheelGestureActive = false; }, 200);
     };
 
-    carousel.addEventListener("wheel", onWheel, { passive: false });
+    carousel.addEventListener("wheel", onWheel, { passive: true });
     return () => {
       carousel.removeEventListener("wheel", onWheel);
       window.clearTimeout(idleTimer);

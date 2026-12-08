@@ -1,5 +1,5 @@
 import type { Project } from "../types/project";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 interface ProjectItemProps {
@@ -42,6 +42,7 @@ export default function ProjectItem({ project, total, index, isActive, isComplet
               {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
             </ul>
           )}
+          <span className="project-case-study">View case study <ArrowRight size={15} aria-hidden="true" /></span>
         </Link>
         {project.relatedRepository && (
           <a className="project-related-link" href={project.relatedRepository.url} target="_blank" rel="noreferrer">

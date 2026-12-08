@@ -13,4 +13,6 @@ export interface Certificate {
   linkLabel?: string;
   /** Optional image filename inside public/images/certificates/ */
   image?: string;
+  /** Optimized first-page image used for the scrolling card preview. */
+  thumbnail?: string;
 }

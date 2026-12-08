@@ -30,8 +30,8 @@ export default function Navbar() {
       frame = window.requestAnimationFrame(() => {
         frame = 0;
         const guideY = window.innerHeight * 0.25;
-        const aboutSection = sections.find((section) => section.id === "about");
-        if (aboutSection) setIsOverHero(aboutSection.getBoundingClientRect().top > guideY);
+        const heroSection = sections.find((section) => section.id === "home");
+        if (heroSection) setIsOverHero(heroSection.getBoundingClientRect().bottom > 0);
         let currentSection: HTMLElement | undefined;
         let nextSection: HTMLElement | undefined;
         for (const section of sections) {

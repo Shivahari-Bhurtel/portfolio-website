@@ -8,6 +8,7 @@ export const certificates: Certificate[] = [
     year: "2026",
     link: "https://www.coursera.org/account/accomplishments/specialization/F1EHISJ8GZ3U",
     image: "/images/certificate/prompt-engineering.pdf",
+    thumbnail: "/images/certificate/previews/prompt-engineering.jpg",
   },
   {
     id: 2,
@@ -16,6 +17,7 @@ export const certificates: Certificate[] = [
     year: "2026",
     link: "https://www.coursera.org/account/accomplishments/verify/3RNXI17CG7HK",
     image: "/images/certificate/linux-git-github.pdf",
+    thumbnail: "/images/certificate/previews/linux-git-github.jpg",
   },
   {
     id: 3,
@@ -24,6 +26,7 @@ export const certificates: Certificate[] = [
     year: "2026",
     link: "https://www.coursera.org/account/accomplishments/verify/WTTH2XGAKAJJ",
     image: "/images/certificate/python-programming.pdf",
+    thumbnail: "/images/certificate/previews/python-programming.jpg",
   },
   {
     id: 4,
@@ -32,6 +35,7 @@ export const certificates: Certificate[] = [
     year: "2026",
     link: "https://www.coursera.org/account/accomplishments/verify/6QLLNG455PTS",
     image: "/images/certificate/trustworthy-generative-ai.pdf",
+    thumbnail: "/images/certificate/previews/trustworthy-generative-ai.jpg",
   },
   {
     id: 5,
@@ -40,6 +44,7 @@ export const certificates: Certificate[] = [
     year: "2026",
     link: "https://www.coursera.org/account/accomplishments/verify/F74TBE229ZKX",
     image: "/images/certificate/retrieval-augmented-generation.pdf",
+    thumbnail: "/images/certificate/previews/retrieval-augmented-generation.jpg",
   },
   {
     id: 6,
@@ -48,6 +53,7 @@ export const certificates: Certificate[] = [
     year: "2026",
     link: "https://www.coursera.org/account/accomplishments/verify/RLPQ1J34LC3J",
     image: "/images/certificate/python-data-structures.pdf",
+    thumbnail: "/images/certificate/previews/python-data-structures.jpg",
   },
   {
     id: 7,
@@ -56,6 +62,7 @@ export const certificates: Certificate[] = [
     year: "2026",
     link: "https://www.coursera.org/account/accomplishments/verify/UVI1XZL12LSN",
     image: "/images/certificate/chatgpt-advanced-data-analysis.pdf",
+    thumbnail: "/images/certificate/previews/chatgpt-advanced-data-analysis.jpg",
   },
   {
     id: 8,
@@ -65,6 +72,7 @@ export const certificates: Certificate[] = [
     link: "/images/certificate/introduction-to-langchain-python.pdf",
     linkLabel: "View certificate",
     image: "/images/certificate/introduction-to-langchain-python.pdf",
+    thumbnail: "/images/certificate/previews/introduction-to-langchain-python.jpg",
   },
   {
     id: 9,
@@ -74,5 +82,6 @@ export const certificates: Certificate[] = [
     link: "/images/certificate/introduction-to-langgraph-python.pdf",
     linkLabel: "View certificate",
     image: "/images/certificate/introduction-to-langgraph-python.pdf",
+    thumbnail: "/images/certificate/previews/introduction-to-langgraph-python.jpg",
   },
 ];

@@ -15,7 +15,7 @@ export default function CertificateCard({ certificate }: CertificateCardProps) {
   }, [isOpen]);
   return <article className="certificate-item" data-reveal>
     <div className="certificate-preview" role="button" tabIndex={0} onClick={() => setIsOpen(true)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setIsOpen(true); } }} aria-label={`Preview ${certificate.name}`}>
-      {certificate.image ? <iframe aria-hidden="true" tabIndex={-1} src={`${certificate.image}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`} title={`${certificate.name} certificate thumbnail`} loading="lazy" /> : <span>Certificate preview</span>}
+      {certificate.thumbnail ? <img className="certificate-thumbnail" src={certificate.thumbnail} alt="" loading={certificate.id <= 2 ? "eager" : "lazy"} decoding="async" /> : <span>Certificate preview</span>}
       <span className="certificate-open">OPEN <ArrowUpRight size={14} /></span>
     </div>
     <div className="certificate-meta"><span className="eyebrow">{certificate.year} · {certificate.organization}</span><h3>{certificate.name}</h3><a href={certificate.link} target="_blank" rel="noreferrer">{certificate.linkLabel ?? "Verify credential"} <ArrowUpRight size={14} /></a></div>

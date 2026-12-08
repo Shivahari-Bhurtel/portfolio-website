@@ -7,7 +7,7 @@ type TypewriterTextProps = {
   speed?: number;
 };
 
-function TypewriterText({ text, delay = 500, speed = 28 }: TypewriterTextProps) {
+function TypewriterText({ text, delay = 180, speed = 14 }: TypewriterTextProps) {
   const reducedMotion = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const [visibleText, setVisibleText] = useState(() => reducedMotion ? text : "");
   const [isTyping, setIsTyping] = useState(() => !reducedMotion);
